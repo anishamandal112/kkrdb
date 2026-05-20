@@ -1,3 +1,5 @@
+import { AppShell } from './components/AppShell';
+
 export default function App() {
-  return <div>KKRDB WMS</div>;
+  return <AppShell />;
 }
