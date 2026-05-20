@@ -7,15 +7,16 @@ interface ContentAreaProps {
   activeSubmoduleKey: string | null;
   moduleLabel: string;
   submoduleLabel: string | null;
+  onBreadcrumbChange: (visible: boolean) => void;
 }
 
-export function ContentArea({ activeModuleKey, activeSubmoduleKey, moduleLabel, submoduleLabel }: ContentAreaProps) {
+export function ContentArea({ activeModuleKey, activeSubmoduleKey, moduleLabel, submoduleLabel, onBreadcrumbChange }: ContentAreaProps) {
   return (
     <main className="min-h-[calc(100vh-56px-36px)] overflow-y-auto">
       {activeModuleKey === 'dashboard' ? (
         <DashboardPage />
       ) : activeModuleKey === 'budget' && activeSubmoduleKey === 'budget-allocation' ? (
-        <BudgetAllocationPage />
+        <BudgetAllocationPage onBreadcrumbChange={onBreadcrumbChange} />
       ) : (
         <PlaceholderPage moduleLabel={moduleLabel} submoduleLabel={submoduleLabel} />
       )}

@@ -10,12 +10,21 @@ type View = 'list' | 'create' | 'detail';
 
 type FormData = Omit<BudgetAllocation, 'id' | 'status' | 'currentStage' | 'approvalChain' | 'auditTrail' | 'lastUpdated'>;
 
-export function BudgetAllocationPage() {
+interface Props {
+  onBreadcrumbChange: (visible: boolean) => void;
+}
+
+export function BudgetAllocationPage({ onBreadcrumbChange }: Props) {
   const [allocations, setAllocations] = useState<BudgetAllocation[]>(initialMockData);
-  const [view, setView] = useState<View>('list');
+  const [view, _setView] = useState<View>('list');
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const selected = allocations.find((a) => a.id === selectedId) ?? null;
+
+  function setView(v: View) {
+    _setView(v);
+    onBreadcrumbChange(v === 'list');
+  }
 
   const now = () => new Date().toISOString();
   const today = () => new Date().toISOString().slice(0, 10);

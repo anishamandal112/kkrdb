@@ -11,6 +11,7 @@ export function AppShell() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 1024);
+  const [showBreadcrumb, setShowBreadcrumb] = useState(true);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 1024);
@@ -22,6 +23,7 @@ export function AppShell() {
     setActiveModuleKey(moduleKey);
     setActiveSubmoduleKey(null);
     setSidebarOpen(false);
+    setShowBreadcrumb(true);
   };
 
   const activeModule = navigationConfig.find((m) => m.key === activeModuleKey);
@@ -54,7 +56,7 @@ export function AppShell() {
             : ''
         }`}
       >
-        {activeModule?.hasSidebar && (
+        {activeModule?.hasSidebar && showBreadcrumb && (
           <Breadcrumb
             moduleLabel={activeModule?.label ?? ''}
             submoduleLabel={activeSubmodule?.label ?? null}
@@ -65,6 +67,7 @@ export function AppShell() {
           activeSubmoduleKey={activeSubmoduleKey}
           moduleLabel={activeModule?.label ?? ''}
           submoduleLabel={activeSubmodule?.label ?? null}
+          onBreadcrumbChange={setShowBreadcrumb}
         />
       </div>
     </div>
