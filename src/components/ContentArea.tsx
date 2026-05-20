@@ -1,17 +1,21 @@
 import { DashboardPage } from '../pages/DashboardPage';
 import { PlaceholderPage } from './PlaceholderPage';
+import { BudgetAllocationPage } from '../modules/budget/BudgetAllocationPage';
 
 interface ContentAreaProps {
   activeModuleKey: string;
+  activeSubmoduleKey: string | null;
   moduleLabel: string;
   submoduleLabel: string | null;
 }
 
-export function ContentArea({ activeModuleKey, moduleLabel, submoduleLabel }: ContentAreaProps) {
+export function ContentArea({ activeModuleKey, activeSubmoduleKey, moduleLabel, submoduleLabel }: ContentAreaProps) {
   return (
     <main className="min-h-[calc(100vh-56px-36px)] overflow-y-auto">
       {activeModuleKey === 'dashboard' ? (
         <DashboardPage />
+      ) : activeModuleKey === 'budget' && activeSubmoduleKey === 'budget-allocation' ? (
+        <BudgetAllocationPage />
       ) : (
         <PlaceholderPage moduleLabel={moduleLabel} submoduleLabel={submoduleLabel} />
       )}

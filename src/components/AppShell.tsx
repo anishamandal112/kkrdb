@@ -9,6 +9,7 @@ export function AppShell() {
   const [activeModuleKey, setActiveModuleKey] = useState('dashboard');
   const [activeSubmoduleKey, setActiveSubmoduleKey] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 1024);
 
   useEffect(() => {
@@ -43,10 +44,14 @@ export function AppShell() {
         }}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
+        isCollapsed={sidebarCollapsed}
+        onToggleCollapsed={() => setSidebarCollapsed((c) => !c)}
       />
       <div
         className={`pt-14 transition-all duration-200 ${
-          activeModule?.hasSidebar ? 'lg:ml-60' : ''
+          activeModule?.hasSidebar
+            ? sidebarCollapsed ? 'lg:ml-10' : 'lg:ml-60'
+            : ''
         }`}
       >
         {activeModule?.hasSidebar && (
@@ -57,6 +62,7 @@ export function AppShell() {
         )}
         <ContentArea
           activeModuleKey={activeModuleKey}
+          activeSubmoduleKey={activeSubmoduleKey}
           moduleLabel={activeModule?.label ?? ''}
           submoduleLabel={activeSubmodule?.label ?? null}
         />

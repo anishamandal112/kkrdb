@@ -48,6 +48,13 @@ describe('AppShell', () => {
     expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toHaveTextContent('Fund Release');
   });
 
+  it('renders Budget Allocation page when budget module and budget-allocation submodule are active', () => {
+    render(<AppShell />);
+    fireEvent.click(screen.getByText('Budget'));
+    fireEvent.click(screen.getByText('Budget Allocation'));
+    expect(screen.getByText('Total Budget')).toBeInTheDocument();
+  });
+
   it('hides sidebar when Dashboard is selected after another module', () => {
     render(<AppShell />);
     fireEvent.click(screen.getByText('Budget'));
