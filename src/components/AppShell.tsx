@@ -8,7 +8,6 @@ import { ContentArea } from './ContentArea';
 export function AppShell() {
   const [activeModuleKey, setActiveModuleKey] = useState('dashboard');
   const [activeSubmoduleKey, setActiveSubmoduleKey] = useState<string | null>(null);
-  const [breadcrumbSubmoduleKey, setBreadcrumbSubmoduleKey] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 1024);
 
@@ -19,23 +18,13 @@ export function AppShell() {
   }, []);
 
   const handleModuleChange = (moduleKey: string) => {
-    const module = navigationConfig.find((m) => m.key === moduleKey);
     setActiveModuleKey(moduleKey);
-    setActiveSubmoduleKey(module?.submodules[0]?.key ?? null);
-    setBreadcrumbSubmoduleKey(null);
-    setSidebarOpen(false);
-  };
-
-  const handleSubmoduleChange = (key: string) => {
-    setActiveSubmoduleKey(key);
-    setBreadcrumbSubmoduleKey(key);
+    setActiveSubmoduleKey(null);
     setSidebarOpen(false);
   };
 
   const activeModule = navigationConfig.find((m) => m.key === activeModuleKey);
   const activeSubmodule = activeModule?.submodules.find((s) => s.key === activeSubmoduleKey) ?? null;
-  const breadcrumbSubmodule =
-    activeModule?.submodules.find((s) => s.key === breadcrumbSubmoduleKey) ?? null;
 
   return (
     <div className="min-h-screen bg-[#f5f6fa]">
@@ -48,7 +37,10 @@ export function AppShell() {
       <Sidebar
         activeModule={activeModule}
         activeSubmoduleKey={activeSubmoduleKey}
-        onSubmoduleChange={handleSubmoduleChange}
+        onSubmoduleChange={(key) => {
+          setActiveSubmoduleKey(key);
+          setSidebarOpen(false);
+        }}
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />
@@ -60,7 +52,7 @@ export function AppShell() {
         {activeModule?.hasSidebar && (
           <Breadcrumb
             moduleLabel={activeModule?.label ?? ''}
-            submoduleLabel={breadcrumbSubmodule?.label ?? null}
+            submoduleLabel={activeSubmodule?.label ?? null}
           />
         )}
         <ContentArea
