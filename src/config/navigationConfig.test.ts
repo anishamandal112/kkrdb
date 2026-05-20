@@ -39,4 +39,9 @@ describe('navigationConfig', () => {
       expect(unique.size).toBe(keys.length);
     });
   });
+
+  it('all module keys are unique', () => {
+    const keys = navigationConfig.map((m) => m.key);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
 });

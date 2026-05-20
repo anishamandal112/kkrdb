@@ -1,16 +1,16 @@
 export type SubModule = {
-  key: string;
-  label: string;
+  readonly key: string;
+  readonly label: string;
 };
 
 export type Module = {
-  key: string;
-  label: string;
-  hasSidebar: boolean;
-  submodules: SubModule[];
+  readonly key: string;
+  readonly label: string;
+  readonly hasSidebar: boolean;
+  readonly submodules: readonly SubModule[];
 };
 
-export const navigationConfig: Module[] = [
+export const navigationConfig: readonly Module[] = [
   {
     key: 'dashboard',
     label: 'Dashboard',
