@@ -27,6 +27,7 @@ export function Sidebar({
         />
       )}
       <aside
+        role="navigation"
         className={`fixed top-14 left-0 bottom-0 w-60 bg-white border-r border-slate-200 z-40 overflow-y-auto transition-transform duration-200 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         } lg:translate-x-0`}

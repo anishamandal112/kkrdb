@@ -16,7 +16,7 @@ export function DashboardPage() {
   return (
     <div className="p-6">
       <div className="mb-6">
-        <h1 className="text-2xl font-semibold text-slate-800">Dashboard</h1>
+        <h1 className="text-2xl font-semibold text-slate-800">System Dashboard</h1>
         <p className="mt-1 text-sm text-slate-500">Welcome back. Here is your system overview.</p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
