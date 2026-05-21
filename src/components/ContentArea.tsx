@@ -2,6 +2,7 @@ import { DashboardPage } from '../pages/DashboardPage';
 import { PlaceholderPage } from './PlaceholderPage';
 import { BudgetAllocationPage } from '../modules/budget/BudgetAllocationPage';
 import { BudgetPlanningPage } from '../modules/budget-planning/BudgetPlanningPage';
+import { FundReleasePage } from '../modules/fund-release/FundReleasePage';
 
 interface ContentAreaProps {
   activeModuleKey: string;
@@ -20,6 +21,8 @@ export function ContentArea({ activeModuleKey, activeSubmoduleKey, moduleLabel, 
         <BudgetAllocationPage onBreadcrumbChange={onBreadcrumbChange} />
       ) : activeModuleKey === 'budget' && activeSubmoduleKey === 'budget-planning' ? (
         <BudgetPlanningPage onBreadcrumbChange={onBreadcrumbChange} />
+      ) : activeModuleKey === 'budget' && activeSubmoduleKey === 'fund-release' ? (
+        <FundReleasePage onBreadcrumbChange={onBreadcrumbChange} />
       ) : (
         <PlaceholderPage moduleLabel={moduleLabel} submoduleLabel={submoduleLabel} />
       )}
