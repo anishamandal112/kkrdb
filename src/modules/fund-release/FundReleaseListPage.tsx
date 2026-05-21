@@ -202,10 +202,10 @@ export function FundReleaseListPage({ releases, onView, onEdit, onCreate }: Prop
                       <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${STATUS_COLORS[r.status]}`}>{r.status}</span>
                     </td>
                     <td className="px-3 py-2.5">
-                      <div className="flex gap-2">
-                        <button onClick={() => onView(r.id)} className="text-[#1e3a5f] hover:underline">View</button>
+                      <div className="flex items-center gap-1.5">
+                        <button onClick={() => onView(r.id)} className="text-xs text-blue-600 hover:text-blue-800 font-medium px-2 py-1 rounded hover:bg-blue-50">View</button>
                         {r.status === 'Draft' && (
-                          <button onClick={() => onEdit(r.id)} className="text-slate-500 hover:underline">Edit</button>
+                          <button onClick={() => onEdit(r.id)} className="text-xs text-slate-600 hover:text-slate-800 font-medium px-2 py-1 rounded hover:bg-slate-100">Edit</button>
                         )}
                       </div>
                     </td>
