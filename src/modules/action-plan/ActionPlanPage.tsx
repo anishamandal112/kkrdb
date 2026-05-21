@@ -3,6 +3,7 @@ import type { Proposal, ProposalFormData, ApprovalEntry } from './types';
 import { WORKFLOW_STAGES } from './types';
 import { initialMockProposals } from './mockData';
 import { ProposalCreateModule } from './ProposalPage';
+import { ProposalScrutinyPage } from './ProposalScrutinyPage';
 
 interface Props {
   activeSubmoduleKey: string | null;
@@ -185,11 +186,16 @@ export function ActionPlanPage({ activeSubmoduleKey, onBreadcrumbChange }: Props
   }
 
   if (activeSubmoduleKey === 'proposal-scrutiny') {
-    // ProposalScrutinyPage wired in Task 6
     return (
-      <div className="flex items-center justify-center h-64 text-slate-400 text-sm">
-        Scrutiny module loading…
-      </div>
+      <ProposalScrutinyPage
+        proposals={proposals}
+        onApprove={handleApprove}
+        onReject={handleReject}
+        onSendBack={handleSendBack}
+        onForward={handleApprove}
+        onAddRemarks={handleAddRemarks}
+        onBreadcrumbChange={onBreadcrumbChange}
+      />
     );
   }
 
