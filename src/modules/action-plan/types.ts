@@ -116,6 +116,9 @@ export interface Proposal {
   createdDate: string;
   createdBy: string;
   lastUpdated: string;
+  pendingWith?: string;
+  submittedBy?: string;
+  submittedDate?: string;
 }
 
 export type ProposalFormData = Omit<
