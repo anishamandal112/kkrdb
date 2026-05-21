@@ -235,10 +235,10 @@ export function ProposalListPage({ proposals, onView, onEdit, onCreate }: Props)
                     </td>
                     <td className="px-3 py-2.5 text-slate-500 whitespace-nowrap">{p.createdDate}</td>
                     <td className="px-3 py-2.5">
-                      <div className="flex gap-2">
-                        <button onClick={() => onView(p.id)} className="text-[#1e3a5f] hover:underline">View</button>
+                      <div className="flex gap-1.5">
+                        <button onClick={() => onView(p.id)} className="px-2.5 py-1 text-xs border border-slate-300 rounded text-slate-600 bg-white hover:bg-slate-50 hover:border-slate-400 transition-colors">View</button>
                         {p.status === 'Draft' && (
-                          <button onClick={() => onEdit(p.id)} className="text-slate-500 hover:underline">Edit</button>
+                          <button onClick={() => onEdit(p.id)} className="px-2.5 py-1 text-xs border border-slate-300 rounded text-slate-600 bg-white hover:bg-slate-50 hover:border-slate-400 transition-colors">Edit</button>
                         )}
                       </div>
                     </td>
