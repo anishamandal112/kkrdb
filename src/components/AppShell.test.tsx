@@ -32,7 +32,7 @@ describe('AppShell', () => {
   it('shows the first submodule of a module when the module is clicked', () => {
     render(<AppShell />);
     fireEvent.click(screen.getByText('Budget'));
-    expect(screen.getByText('Budget Allocation')).toBeInTheDocument();
+    expect(screen.getAllByText('Budget Allocation').length).toBeGreaterThan(0);
   });
 
   it('updates breadcrumb when module changes', () => {
@@ -51,7 +51,7 @@ describe('AppShell', () => {
   it('renders Budget Allocation page when budget module and budget-allocation submodule are active', () => {
     render(<AppShell />);
     fireEvent.click(screen.getByText('Budget'));
-    fireEvent.click(screen.getByText('Budget Allocation'));
+    fireEvent.click(screen.getAllByText('Budget Allocation')[0]);
     expect(screen.getByText('Total Budget')).toBeInTheDocument();
   });
 

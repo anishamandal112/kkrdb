@@ -20,8 +20,9 @@ export function AppShell() {
   }, []);
 
   const handleModuleChange = (moduleKey: string) => {
+    const module = navigationConfig.find((m) => m.key === moduleKey);
     setActiveModuleKey(moduleKey);
-    setActiveSubmoduleKey(null);
+    setActiveSubmoduleKey(module?.submodules[0]?.key ?? null);
     setSidebarOpen(false);
     setShowBreadcrumb(true);
   };
