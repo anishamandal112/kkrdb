@@ -3,7 +3,7 @@ import { PlaceholderPage } from './PlaceholderPage';
 import { BudgetAllocationPage } from '../modules/budget/BudgetAllocationPage';
 import { BudgetPlanningPage } from '../modules/budget-planning/BudgetPlanningPage';
 import { FundReleasePage } from '../modules/fund-release/FundReleasePage';
-import { ProposalPage } from '../modules/action-plan/ProposalPage';
+import { ActionPlanPage } from '../modules/action-plan/ActionPlanPage';
 
 interface ContentAreaProps {
   activeModuleKey: string;
@@ -13,7 +13,13 @@ interface ContentAreaProps {
   onBreadcrumbChange: (visible: boolean) => void;
 }
 
-export function ContentArea({ activeModuleKey, activeSubmoduleKey, moduleLabel, submoduleLabel, onBreadcrumbChange }: ContentAreaProps) {
+export function ContentArea({
+  activeModuleKey,
+  activeSubmoduleKey,
+  moduleLabel,
+  submoduleLabel,
+  onBreadcrumbChange,
+}: ContentAreaProps) {
   return (
     <main className="min-h-[calc(100vh-56px-36px)]">
       {activeModuleKey === 'dashboard' ? (
@@ -24,8 +30,11 @@ export function ContentArea({ activeModuleKey, activeSubmoduleKey, moduleLabel, 
         <BudgetPlanningPage onBreadcrumbChange={onBreadcrumbChange} />
       ) : activeModuleKey === 'budget' && activeSubmoduleKey === 'fund-release' ? (
         <FundReleasePage onBreadcrumbChange={onBreadcrumbChange} />
-      ) : activeModuleKey === 'action-plan' && activeSubmoduleKey === 'create-proposal' ? (
-        <ProposalPage onBreadcrumbChange={onBreadcrumbChange} />
+      ) : activeModuleKey === 'action-plan' ? (
+        <ActionPlanPage
+          activeSubmoduleKey={activeSubmoduleKey}
+          onBreadcrumbChange={onBreadcrumbChange}
+        />
       ) : (
         <PlaceholderPage moduleLabel={moduleLabel} submoduleLabel={submoduleLabel} />
       )}
