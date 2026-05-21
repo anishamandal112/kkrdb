@@ -22,7 +22,6 @@ export const navigationConfig: readonly Module[] = [
     label: 'Budget',
     hasSidebar: true,
     submodules: [
-      { key: 'overview', label: 'Overview' },
       { key: 'budget-allocation', label: 'Budget Allocation' },
       { key: 'budget-planning', label: 'Budget Planning' },
       { key: 'fund-release', label: 'Fund Release' },
@@ -37,7 +36,6 @@ export const navigationConfig: readonly Module[] = [
     label: 'Action Plan',
     hasSidebar: true,
     submodules: [
-      { key: 'overview', label: 'Overview' },
       { key: 'create-proposal', label: 'Create Proposal' },
       { key: 'proposal-scrutiny', label: 'Proposal Scrutiny' },
       { key: 'approved-action-plans', label: 'Approved Action Plans' },
@@ -54,7 +52,6 @@ export const navigationConfig: readonly Module[] = [
     label: 'Execution',
     hasSidebar: true,
     submodules: [
-      { key: 'overview', label: 'Overview' },
       { key: 'estimates', label: 'Estimates' },
       { key: 'tenders', label: 'Tenders' },
       { key: 'contracts', label: 'Contracts' },
@@ -73,7 +70,6 @@ export const navigationConfig: readonly Module[] = [
     label: 'Billing & Payments',
     hasSidebar: true,
     submodules: [
-      { key: 'overview', label: 'Overview' },
       { key: 'ra-bills', label: 'RA Bills' },
       { key: 'final-bills', label: 'Final Bills' },
       { key: 'group-bills', label: 'Group Bills' },
@@ -90,7 +86,6 @@ export const navigationConfig: readonly Module[] = [
     label: 'Monitoring',
     hasSidebar: true,
     submodules: [
-      { key: 'overview', label: 'Overview' },
       { key: 'work-progress', label: 'Work Progress' },
       { key: 'delayed-works', label: 'Delayed Works' },
       { key: 'fund-utilization', label: 'Fund Utilization' },

@@ -9,7 +9,7 @@ const dashboardModule = navigationConfig.find((m) => m.key === 'dashboard')!;
 describe('Sidebar', () => {
   const defaultProps = {
     activeModule: budgetModule,
-    activeSubmoduleKey: 'overview',
+    activeSubmoduleKey: 'budget-allocation',
     onSubmoduleChange: vi.fn(),
     isOpen: true,
     onClose: vi.fn(),
@@ -17,7 +17,6 @@ describe('Sidebar', () => {
 
   it('renders all submodules for the active module', () => {
     render(<Sidebar {...defaultProps} />);
-    expect(screen.getByText('Overview')).toBeInTheDocument();
     expect(screen.getByText('Budget Allocation')).toBeInTheDocument();
     expect(screen.getByText('Fund Release')).toBeInTheDocument();
     expect(screen.getByText('Budget Reports')).toBeInTheDocument();
@@ -36,8 +35,8 @@ describe('Sidebar', () => {
 
   it('does not apply active styling to inactive submodules', () => {
     render(<Sidebar {...defaultProps} activeSubmoduleKey="fund-release" />);
-    const overview = screen.getByText('Overview');
-    expect(overview.className).not.toContain('border-blue-600');
+    const budgetAllocation = screen.getByText('Budget Allocation');
+    expect(budgetAllocation.className).not.toContain('border-blue-600');
   });
 
   it('calls onSubmoduleChange with the correct key when a submodule is clicked', () => {
@@ -50,7 +49,7 @@ describe('Sidebar', () => {
   it('calls onClose when a submodule is clicked', () => {
     const onClose = vi.fn();
     render(<Sidebar {...defaultProps} onClose={onClose} />);
-    fireEvent.click(screen.getByText('Overview'));
+    fireEvent.click(screen.getByText('Budget Allocation'));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 

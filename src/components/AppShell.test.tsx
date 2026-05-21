@@ -32,7 +32,7 @@ describe('AppShell', () => {
   it('shows the first submodule of a module when the module is clicked', () => {
     render(<AppShell />);
     fireEvent.click(screen.getByText('Budget'));
-    expect(screen.getByText('Overview')).toBeInTheDocument();
+    expect(screen.getByText('Budget Allocation')).toBeInTheDocument();
   });
 
   it('updates breadcrumb when module changes', () => {

@@ -22,14 +22,14 @@ describe('navigationConfig', () => {
       });
   });
 
-  it('budget has 8 submodules', () => {
+  it('budget has 7 submodules', () => {
     const budget = navigationConfig.find((m) => m.key === 'budget');
-    expect(budget?.submodules).toHaveLength(8);
+    expect(budget?.submodules).toHaveLength(7);
   });
 
-  it('execution has 12 submodules', () => {
+  it('execution has 11 submodules', () => {
     const execution = navigationConfig.find((m) => m.key === 'execution');
-    expect(execution?.submodules).toHaveLength(12);
+    expect(execution?.submodules).toHaveLength(11);
   });
 
   it('all submodule keys are unique within their module', () => {
