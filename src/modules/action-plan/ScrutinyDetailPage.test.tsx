@@ -21,26 +21,26 @@ describe('ScrutinyDetailPage', () => {
     expect(screen.getAllByText('PRO-AP-2526-002').length).toBeGreaterThan(0);
   });
 
-  it('renders all 7 tabs', () => {
+  it('renders all 7 tab buttons', () => {
     render(<ScrutinyDetailPage {...props} />);
-    expect(screen.getByRole('tab', { name: /^overview$/i })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /^financial details$/i })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /^location details$/i })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /^technical details$/i })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /^documents$/i })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /^geo location$/i })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /^audit trail$/i })).toBeInTheDocument();
+    expect(screen.getByText('Overview')).toBeInTheDocument();
+    expect(screen.getByText('Financial Details')).toBeInTheDocument();
+    expect(screen.getByText('Location Details')).toBeInTheDocument();
+    expect(screen.getByText('Technical Details')).toBeInTheDocument();
+    expect(screen.getByText('Documents')).toBeInTheDocument();
+    expect(screen.getByText('Geo Location')).toBeInTheDocument();
+    expect(screen.getByText('Audit Trail')).toBeInTheDocument();
   });
 
-  it('switches to Financial Details tab', () => {
+  it('switches to Location Details tab', () => {
     render(<ScrutinyDetailPage {...props} />);
-    fireEvent.click(screen.getByRole('tab', { name: /^financial details$/i }));
-    expect(screen.getAllByText('Financial Details').length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByText('Location Details'));
+    expect(screen.getAllByText('Location Details').length).toBeGreaterThan(0);
   });
 
   it('switches to Audit Trail tab and shows entries', () => {
     render(<ScrutinyDetailPage {...props} />);
-    fireEvent.click(screen.getByRole('tab', { name: /^audit trail$/i }));
+    fireEvent.click(screen.getByText('Audit Trail'));
     expect(screen.getAllByText('Audit Trail').length).toBeGreaterThan(0);
   });
 

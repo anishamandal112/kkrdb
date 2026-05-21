@@ -67,24 +67,19 @@ const STAGE_DOT: Record<string, string> = {
 
 function fmt(n: number) { return `₹${n.toFixed(2)} L`; }
 
-function InfoRow({ label, value }: { label: string; value?: string | number | boolean | null }) {
-  return (
-    <div className="grid grid-cols-2 gap-x-4 py-2 border-b border-slate-100 last:border-0">
-      <span className="text-xs text-slate-500">{label}</span>
-      <span className="text-xs font-medium text-slate-800">
-        {value === true ? 'Yes' : value === false ? 'No' : value != null ? String(value) : '—'}
-      </span>
-    </div>
-  );
-}
+type FieldPair = [string, string | number | undefined | null];
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function InfoGrid({ fields }: { fields: FieldPair[] }) {
   return (
-    <div className="mb-6">
-      <h3 className="text-xs font-semibold text-[#1e3a5f] uppercase tracking-wide mb-3 pb-1 border-b border-slate-200">
-        {title}
-      </h3>
-      {children}
+    <div className="grid grid-cols-3 gap-4">
+      {fields.map(([label, value]) => (
+        <div key={label}>
+          <p className="text-xs text-slate-400">{label}</p>
+          <p className="text-sm font-medium text-slate-700">
+            {value != null && value !== '' ? String(value) : '—'}
+          </p>
+        </div>
+      ))}
     </div>
   );
 }
@@ -117,51 +112,50 @@ export function ScrutinyDetailPage({ proposal, onApprove, onReject, onSendBack, 
   const canConfirm = !modal?.requireMin || modalRemarks.trim().length >= modal.requireMin;
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-50">
-      {/* Header */}
-      <div className="bg-white border-b border-slate-200 px-6 py-4 flex items-start justify-between">
-        <div className="flex items-center gap-3">
-          <button
-            onClick={onBack}
-            aria-label="Back to List"
-            className="text-xs text-slate-500 hover:text-[#1e3a5f] flex items-center gap-1"
-          >
-            ← Back to List
-          </button>
-          <span className="text-slate-300">|</span>
+    <div className="flex flex-col min-h-full">
+      {/* Summary header */}
+      <div className="px-6 pt-5 pb-4 border-b border-slate-200 bg-white">
+        <button
+          onClick={onBack}
+          aria-label="Back to List"
+          className="text-xs text-slate-500 hover:text-slate-700 mb-2 block"
+        >
+          ← Back to Proposals
+        </button>
+        <div className="flex items-start justify-between flex-wrap gap-3">
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-base font-semibold text-[#1e3a5f]">{proposal.id}</h1>
-              <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${STATUS_COLORS[proposal.status]}`}>
+            <div className="flex items-center gap-2 mb-1 flex-wrap">
+              <h1 className="text-lg font-semibold text-slate-800">{proposal.id}</h1>
+              <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${STATUS_COLORS[proposal.status]}`}>
                 {proposal.status}
               </span>
-              <span className={`text-xs px-2 py-0.5 rounded font-medium ${CATEGORY_COLORS[proposal.proposalCategory]}`}>
+              <span className={`px-2 py-0.5 rounded text-xs font-medium ${CATEGORY_COLORS[proposal.proposalCategory]}`}>
                 {proposal.proposalCategory}
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">{proposal.proposalTitle}</p>
+            <p className="text-xs text-slate-500">
+              {proposal.schemeName} · {proposal.implementingAgency} · {proposal.district}, {proposal.taluka}
+            </p>
           </div>
-        </div>
-        <div className="text-right">
-          <p className="text-xs text-slate-500">Amount</p>
-          <p className="text-sm font-bold text-[#1e3a5f]">{fmt(amount)}</p>
+          <div className="text-right">
+            <p className="text-xs text-slate-400">Proposal Amount</p>
+            <p className="text-xl font-bold text-[#1e3a5f]">{fmt(amount)}</p>
+          </div>
         </div>
       </div>
 
-      <div className="flex flex-1 overflow-hidden">
-        {/* Main content */}
-        <div className="flex-1 flex flex-col overflow-hidden">
-          {/* Tabs */}
-          <div className="bg-white border-b border-slate-200 px-6 flex gap-0">
+      <div className="flex flex-1 min-h-0">
+        {/* Tabs + content */}
+        <div className="flex-1 flex flex-col min-w-0">
+          <div className="flex border-b border-slate-200 bg-white px-6 gap-0 overflow-x-auto">
             {TABS.map(({ key, label }) => (
               <button
                 key={key}
-                role="tab"
-                aria-selected={tab === key}
                 onClick={() => setTab(key)}
-                className={`px-4 py-3 text-xs font-medium border-b-2 transition-colors ${
+                data-tab={key}
+                className={`text-xs px-4 py-3 whitespace-nowrap border-b-2 transition-colors ${
                   tab === key
-                    ? 'border-[#1e3a5f] text-[#1e3a5f]'
+                    ? 'border-[#1e3a5f] text-[#1e3a5f] font-medium'
                     : 'border-transparent text-slate-500 hover:text-slate-700'
                 }`}
               >
@@ -170,15 +164,238 @@ export function ScrutinyDetailPage({ proposal, onApprove, onReject, onSendBack, 
             ))}
           </div>
 
-          {/* Tab content */}
           <div className="flex-1 overflow-y-auto p-6">
-            {tab === 'overview' && <OverviewTab proposal={proposal} />}
-            {tab === 'financial' && <FinancialTab proposal={proposal} />}
-            {tab === 'location' && <LocationTab proposal={proposal} />}
-            {tab === 'technical' && <TechnicalTab proposal={proposal} />}
-            {tab === 'documents' && <DocumentsTab proposal={proposal} />}
-            {tab === 'geo' && <GeoTab proposal={proposal} />}
-            {tab === 'audit' && <AuditTab proposal={proposal} />}
+            {tab === 'overview' && (
+              <div className="space-y-5">
+                <div className="bg-white rounded-lg border border-slate-200 p-5">
+                  <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Proposal Information</h3>
+                  <InfoGrid fields={[
+                    ['Proposal ID', proposal.id],
+                    ['Financial Year', proposal.financialYear],
+                    ['Proposal Category', proposal.proposalCategory],
+                    ['Scheme Name', proposal.schemeName],
+                    ['Scheme Code', proposal.schemeCode],
+                    ['Budget Type', proposal.budgetType],
+                    ['District', proposal.district],
+                    ['Taluka', proposal.taluka],
+                    ['Implementing Agency', proposal.implementingAgency],
+                    ['Department', proposal.department],
+                    ['Sector', proposal.sector],
+                    ['Social Type', proposal.socialType],
+                  ]} />
+                </div>
+                <div className="bg-white rounded-lg border border-slate-200 p-5">
+                  <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Proposal Title</h3>
+                  <p className="text-sm font-medium text-slate-800">{proposal.proposalTitle}</p>
+                  {proposal.description && (
+                    <p className="text-xs text-slate-600 mt-2">{proposal.description}</p>
+                  )}
+                </div>
+                <div className="bg-white rounded-lg border border-slate-200 p-5">
+                  <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Submission Status</h3>
+                  <InfoGrid fields={[
+                    ['Current Status', proposal.status],
+                    ['Current Stage', proposal.currentStage],
+                    ['Pending With', proposal.pendingWith],
+                    ['Submitted By', proposal.submittedBy],
+                    ['Submitted Date', proposal.submittedDate],
+                    ['Created By', proposal.createdBy],
+                    ['Created Date', proposal.createdDate],
+                    ['Last Updated', proposal.lastUpdated],
+                  ]} />
+                </div>
+                {proposal.is7CWork && (
+                  <div className="bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">
+                    <p className="text-xs font-medium text-amber-800">7-C Work — Falls under Section 7-C of KKRDB Act</p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {tab === 'financial' && (
+              <div className="space-y-4">
+                <div className="bg-white rounded-lg border border-slate-200 p-5">
+                  <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Financial Summary</h3>
+                  <div className="bg-[#1e3a5f] rounded-lg px-5 py-4 mb-4 text-white inline-block">
+                    <p className="text-xs text-blue-200">Total Proposal Amount</p>
+                    <p className="text-2xl font-bold">{fmt(amount)}</p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    {([
+                      ['Budget Type', proposal.budgetType],
+                      ['Scheme Code', proposal.schemeCode],
+                      ['Deposit Contribution', fmt(proposal.depositContribution)],
+                      ['Social Type', proposal.socialType],
+                    ] as FieldPair[]).map(([label, value]) => (
+                      <div key={label} className="bg-slate-50 rounded-lg border border-slate-200 p-4">
+                        <p className="text-xs text-slate-400 mb-1">{label}</p>
+                        <p className="text-sm font-medium text-slate-700">{value}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {tab === 'location' && (
+              <div className="space-y-4">
+                <div className="bg-white rounded-lg border border-slate-200 p-5">
+                  <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Location Details</h3>
+                  <InfoGrid fields={[
+                    ['District', proposal.district],
+                    ['Taluka', proposal.taluka],
+                    ['Hobli', proposal.hobli],
+                    ['Village', proposal.village],
+                    ['Constituency', proposal.constituency],
+                    ['Division', proposal.division],
+                    ['Sub-Division', proposal.subdivision],
+                  ]} />
+                </div>
+              </div>
+            )}
+
+            {tab === 'technical' && (
+              <div className="space-y-4">
+                <div className="bg-white rounded-lg border border-slate-200 p-5">
+                  <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Agency & Implementation</h3>
+                  <InfoGrid fields={[
+                    ['Implementing Agency', proposal.implementingAgency],
+                    ['Monitoring By', proposal.monitoringBy],
+                    ['Department', proposal.department],
+                    ['Sector', proposal.sector],
+                    ['Sub-sector', proposal.subsector],
+                    ['Component', proposal.component],
+                  ]} />
+                </div>
+                {proposal.proposalCategory === 'Works' && (
+                  <div className="bg-white rounded-lg border border-slate-200 p-5">
+                    <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Works Details</h3>
+                    <InfoGrid fields={[
+                      ['Work Type', proposal.workType],
+                      ['Work Category', proposal.workCategory],
+                      ['Work Sub-Category', proposal.workSubCategory],
+                      ['Asset Type', proposal.assetType],
+                      ['Beneficiary Category', proposal.beneficiaryCategory],
+                      ['Quantity', proposal.quantity != null ? `${proposal.quantity} ${proposal.unit ?? ''}` : undefined],
+                    ]} />
+                  </div>
+                )}
+                {proposal.proposalCategory === 'Goods' && (
+                  <div className="bg-white rounded-lg border border-slate-200 p-5">
+                    <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Goods Details</h3>
+                    <InfoGrid fields={[
+                      ['Goods Name', proposal.goodsName],
+                      ['Item Name', proposal.itemName],
+                      ['Item Code', proposal.itemCode],
+                      ['Quantity', proposal.goodsQuantity],
+                      ['Delivery Period', proposal.deliveryPeriod],
+                    ]} />
+                    {proposal.specifications && (
+                      <div className="mt-3">
+                        <p className="text-xs text-slate-400">Specifications</p>
+                        <p className="text-xs text-slate-600 mt-1">{proposal.specifications}</p>
+                      </div>
+                    )}
+                  </div>
+                )}
+                {proposal.proposalCategory === 'Services' && (
+                  <div className="bg-white rounded-lg border border-slate-200 p-5">
+                    <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Services Details</h3>
+                    <InfoGrid fields={[
+                      ['Service Name', proposal.serviceName],
+                      ['Service Item', proposal.serviceItemName],
+                      ['Quantity', proposal.serviceQuantity],
+                      ['Unit Rate', proposal.unitRate != null ? fmt(proposal.unitRate) : undefined],
+                      ['Contract Extent', proposal.contractExtent],
+                    ]} />
+                  </div>
+                )}
+              </div>
+            )}
+
+            {tab === 'documents' && (
+              <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
+                <div className="px-4 py-3 border-b border-slate-100 bg-slate-50">
+                  <h3 className="text-xs font-semibold text-slate-600">Supporting Documents ({proposal.documents.length})</h3>
+                </div>
+                {proposal.documents.length === 0 ? (
+                  <p className="text-xs text-slate-400 text-center py-8">No documents uploaded</p>
+                ) : (
+                  <ul className="divide-y divide-slate-100">
+                    {proposal.documents.map((d) => (
+                      <li key={d.id} className="flex items-center justify-between px-4 py-3">
+                        <div>
+                          <p className="text-xs font-medium text-slate-700">{d.name}</p>
+                          <p className="text-xs text-slate-400">{d.type} · {d.size} · Uploaded {d.uploadedAt}</p>
+                        </div>
+                        <button className="text-xs text-[#1e3a5f] hover:underline">Download</button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+
+            {tab === 'geo' && (
+              <div className="space-y-4">
+                <div className="bg-white rounded-lg border border-slate-200 p-5">
+                  <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Location Details</h3>
+                  <div className="grid grid-cols-3 gap-4 mb-4">
+                    {([
+                      ['District', proposal.district],
+                      ['Taluka', proposal.taluka],
+                      ['Hobli', proposal.hobli],
+                      ['Village', proposal.village],
+                      ['Constituency', proposal.constituency],
+                      ['Division', proposal.division],
+                      ['Subdivision', proposal.subdivision],
+                    ] as FieldPair[]).map(([label, value]) => (
+                      <div key={label}>
+                        <p className="text-xs text-slate-400">{label}</p>
+                        <p className="text-sm font-medium text-slate-700">{value || '—'}</p>
+                      </div>
+                    ))}
+                  </div>
+                  {proposal.gisLocation && (
+                    <div className="bg-slate-50 rounded-lg border border-slate-200 p-4">
+                      <p className="text-xs text-slate-400 mb-1">GIS Coordinates</p>
+                      <p className="text-sm font-mono font-medium text-slate-700">{proposal.gisLocation}</p>
+                    </div>
+                  )}
+                </div>
+                <div className="bg-slate-100 rounded-lg border border-slate-200 h-48 flex items-center justify-center">
+                  <p className="text-xs text-slate-400">Map view — GIS integration pending</p>
+                </div>
+              </div>
+            )}
+
+            {tab === 'audit' && (
+              <div className="bg-white rounded-lg border border-slate-200 overflow-hidden">
+                <div className="px-4 py-3 border-b border-slate-100 bg-slate-50">
+                  <h3 className="text-xs font-semibold text-slate-600">Audit Trail</h3>
+                </div>
+                {proposal.auditTrail.length === 0 ? (
+                  <p className="text-xs text-slate-400 text-center py-8">No audit entries yet</p>
+                ) : (
+                  <ul className="divide-y divide-slate-100">
+                    {proposal.auditTrail.map((e) => (
+                      <li key={e.id} className="px-4 py-3">
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <span className="text-xs font-medium text-slate-700">{e.actor}</span>
+                            <span className="text-xs text-slate-400 ml-2">{e.action}</span>
+                            {e.remarks && <p className="text-xs text-slate-500 mt-0.5">{e.remarks}</p>}
+                          </div>
+                          <span className="text-xs text-slate-400 whitespace-nowrap ml-4">
+                            {new Date(e.timestamp).toLocaleString('en-IN')}
+                          </span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Sticky action bar */}
@@ -192,7 +409,7 @@ export function ScrutinyDetailPage({ proposal, onApprove, onReject, onSendBack, 
               </button>
               <button
                 onClick={() => openModal('sendback')}
-                className="px-4 py-2 text-xs border border-orange-300 rounded text-orange-700 hover:bg-orange-50"
+                className="px-4 py-2 text-xs border border-amber-300 rounded text-amber-700 bg-amber-50 hover:bg-amber-100"
               >
                 Send Back
               </button>
@@ -204,13 +421,13 @@ export function ScrutinyDetailPage({ proposal, onApprove, onReject, onSendBack, 
               </button>
               <button
                 onClick={() => openModal('forward')}
-                className="px-4 py-2 text-xs border border-[#1e3a5f] text-[#1e3a5f] rounded hover:bg-blue-50"
+                className="px-4 py-2 text-xs bg-blue-600 text-white rounded hover:bg-blue-700"
               >
-                Forward
+                Review &amp; Forward
               </button>
               <button
                 onClick={() => openModal('approve')}
-                className="px-4 py-2 text-xs bg-[#1e3a5f] text-white rounded hover:bg-[#15294a]"
+                className="px-4 py-2 text-xs bg-green-600 text-white rounded hover:bg-green-700"
               >
                 Approve
               </button>
@@ -218,34 +435,37 @@ export function ScrutinyDetailPage({ proposal, onApprove, onReject, onSendBack, 
           )}
         </div>
 
-        {/* Right workflow panel */}
-        <div className="w-64 bg-white border-l border-slate-200 p-4 overflow-y-auto flex-shrink-0">
-          <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-4">Workflow Status</h2>
-          <div className="space-y-3">
-            {WORKFLOW_STAGES.map((stage, i) => {
-              const entry = proposal.approvalChain[i];
-              const statusKey = entry?.status ?? 'Not Reached';
-              return (
-                <div key={stage} className="flex gap-2">
-                  <div className="flex flex-col items-center">
-                    <div className={`w-3 h-3 rounded-full mt-0.5 flex-shrink-0 ${STAGE_DOT[statusKey] ?? 'bg-slate-300'}`} />
-                    {i < WORKFLOW_STAGES.length - 1 && <div className="w-0.5 flex-1 bg-slate-200 my-1" />}
+        {/* Workflow panel */}
+        <div className="w-72 shrink-0 bg-slate-50 border-l border-slate-200 flex flex-col">
+          <div className="p-5 border-b border-slate-200">
+            <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Workflow</h3>
+            <div className="mb-4">
+              <span className="text-xs bg-[#1e3a5f] text-white px-2 py-1 rounded">{proposal.currentStage}</span>
+            </div>
+            <div className="space-y-2">
+              {WORKFLOW_STAGES.map((stage, i) => {
+                const entry = proposal.approvalChain[i];
+                return (
+                  <div key={stage} className="flex items-start gap-2.5">
+                    <div className="flex flex-col items-center">
+                      <div className={`w-2.5 h-2.5 rounded-full mt-0.5 ${STAGE_DOT[entry?.status ?? 'Not Reached']}`} />
+                      {i < WORKFLOW_STAGES.length - 1 && <div className="w-px h-5 bg-slate-200 mt-0.5" />}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs font-medium text-slate-700">{stage}</p>
+                      {entry?.officer && <p className="text-xs text-slate-400">{entry.officer}</p>}
+                      {entry?.date && <p className="text-xs text-slate-400">{entry.date}</p>}
+                    </div>
                   </div>
-                  <div className="pb-3">
-                    <p className="text-xs font-medium text-slate-700">{stage}</p>
-                    <p className="text-xs text-slate-400">{statusKey}</p>
-                    {entry?.officer && <p className="text-xs text-slate-400">{entry.officer}</p>}
-                    {entry?.date && <p className="text-xs text-slate-300">{entry.date}</p>}
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
 
           {proposal.pendingWith && (
-            <div className="mt-4 p-3 bg-amber-50 rounded border border-amber-200">
-              <p className="text-xs text-amber-700 font-medium">Pending With</p>
-              <p className="text-xs text-amber-800 mt-0.5">{proposal.pendingWith}</p>
+            <div className="px-5 py-4 border-b border-slate-200">
+              <p className="text-xs text-slate-500 mb-0.5">Pending With</p>
+              <p className="text-xs font-medium text-slate-700">{proposal.pendingWith}</p>
             </div>
           )}
         </div>
@@ -288,7 +508,7 @@ export function ScrutinyDetailPage({ proposal, onApprove, onReject, onSendBack, 
                     ? modal.kind === 'reject'
                       ? 'bg-red-600 hover:bg-red-700'
                       : modal.kind === 'sendback'
-                      ? 'bg-orange-600 hover:bg-orange-700'
+                      ? 'bg-amber-600 hover:bg-amber-700'
                       : 'bg-[#1e3a5f] hover:bg-[#15294a]'
                     : 'bg-slate-300 cursor-not-allowed'
                 }`}
@@ -297,183 +517,6 @@ export function ScrutinyDetailPage({ proposal, onApprove, onReject, onSendBack, 
               </button>
             </div>
           </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function OverviewTab({ proposal }: { proposal: Proposal }) {
-  return (
-    <div className="max-w-2xl">
-      <Section title="Basic Details">
-        <InfoRow label="Proposal ID" value={proposal.id} />
-        <InfoRow label="Financial Year" value={proposal.financialYear} />
-        <InfoRow label="Category" value={proposal.proposalCategory} />
-        <InfoRow label="Scheme Name" value={proposal.schemeName} />
-        <InfoRow label="Scheme Code" value={proposal.schemeCode} />
-        <InfoRow label="Budget Type" value={proposal.budgetType} />
-        <InfoRow label="Title" value={proposal.proposalTitle} />
-        <InfoRow label="Description" value={proposal.description} />
-      </Section>
-      <Section title="Status">
-        <InfoRow label="Current Status" value={proposal.status} />
-        <InfoRow label="Current Stage" value={proposal.currentStage} />
-        <InfoRow label="Pending With" value={proposal.pendingWith} />
-        <InfoRow label="Submitted By" value={proposal.submittedBy} />
-        <InfoRow label="Submitted Date" value={proposal.submittedDate} />
-        <InfoRow label="Created By" value={proposal.createdBy} />
-        <InfoRow label="Created Date" value={proposal.createdDate} />
-        <InfoRow label="Last Updated" value={proposal.lastUpdated} />
-      </Section>
-    </div>
-  );
-}
-
-function FinancialTab({ proposal }: { proposal: Proposal }) {
-  const amount = getProposalAmount(proposal);
-  return (
-    <div className="max-w-2xl">
-      <h2 className="text-sm font-semibold text-slate-700 mb-4">Financial Details</h2>
-      <Section title="Amount">
-        <InfoRow label="Total Amount" value={`₹${amount.toFixed(2)} L`} />
-        {proposal.totalProposalAmount != null && <InfoRow label="Proposal Amount" value={`₹${proposal.totalProposalAmount.toFixed(2)} L`} />}
-        {proposal.goodsValue != null && <InfoRow label="Goods Value" value={`₹${proposal.goodsValue.toFixed(2)} L`} />}
-        {proposal.valueOfService != null && <InfoRow label="Service Value" value={`₹${proposal.valueOfService.toFixed(2)} L`} />}
-        <InfoRow label="Deposit Contribution" value={proposal.depositContribution} />
-      </Section>
-      <Section title="Classification">
-        <InfoRow label="Sector" value={proposal.sector} />
-        <InfoRow label="Sub-sector" value={proposal.subsector} />
-        <InfoRow label="Component" value={proposal.component} />
-        <InfoRow label="Social Type" value={proposal.socialType} />
-        <InfoRow label="7C Work" value={proposal.is7CWork} />
-      </Section>
-    </div>
-  );
-}
-
-function LocationTab({ proposal }: { proposal: Proposal }) {
-  return (
-    <div className="max-w-2xl">
-      <Section title="Location Details">
-        <InfoRow label="District" value={proposal.district} />
-        <InfoRow label="Taluka" value={proposal.taluka} />
-        <InfoRow label="Hobli" value={proposal.hobli} />
-        <InfoRow label="Village" value={proposal.village} />
-        <InfoRow label="Constituency" value={proposal.constituency} />
-        <InfoRow label="Division" value={proposal.division} />
-        <InfoRow label="Sub-Division" value={proposal.subdivision} />
-      </Section>
-    </div>
-  );
-}
-
-function TechnicalTab({ proposal }: { proposal: Proposal }) {
-  return (
-    <div className="max-w-2xl">
-      <Section title="Agency & Implementation">
-        <InfoRow label="Implementing Agency" value={proposal.implementingAgency} />
-        <InfoRow label="Monitoring By" value={proposal.monitoringBy} />
-        <InfoRow label="Department" value={proposal.department} />
-      </Section>
-      {proposal.proposalCategory === 'Works' && (
-        <Section title="Works Details">
-          <InfoRow label="Work Type" value={proposal.workType} />
-          <InfoRow label="Work Category" value={proposal.workCategory} />
-          <InfoRow label="Work Sub-Category" value={proposal.workSubCategory} />
-          <InfoRow label="Asset Type" value={proposal.assetType} />
-          <InfoRow label="Beneficiary Category" value={proposal.beneficiaryCategory} />
-          <InfoRow label="Quantity" value={proposal.quantity != null ? `${proposal.quantity} ${proposal.unit ?? ''}` : undefined} />
-        </Section>
-      )}
-      {proposal.proposalCategory === 'Goods' && (
-        <Section title="Goods Details">
-          <InfoRow label="Goods Name" value={proposal.goodsName} />
-          <InfoRow label="Item Name" value={proposal.itemName} />
-          <InfoRow label="Item Code" value={proposal.itemCode} />
-          <InfoRow label="Quantity" value={proposal.goodsQuantity} />
-          <InfoRow label="Specifications" value={proposal.specifications} />
-          <InfoRow label="Delivery Period" value={proposal.deliveryPeriod} />
-        </Section>
-      )}
-      {proposal.proposalCategory === 'Services' && (
-        <Section title="Services Details">
-          <InfoRow label="Service Name" value={proposal.serviceName} />
-          <InfoRow label="Service Item" value={proposal.serviceItemName} />
-          <InfoRow label="Quantity" value={proposal.serviceQuantity} />
-          <InfoRow label="Unit Rate" value={proposal.unitRate} />
-          <InfoRow label="Contract Extent" value={proposal.contractExtent} />
-        </Section>
-      )}
-    </div>
-  );
-}
-
-function DocumentsTab({ proposal }: { proposal: Proposal }) {
-  if (proposal.documents.length === 0) {
-    return <p className="text-xs text-slate-400 py-8 text-center">No documents attached.</p>;
-  }
-  return (
-    <div className="max-w-2xl">
-      <table className="w-full text-xs">
-        <thead>
-          <tr className="bg-slate-50 border-b border-slate-200">
-            <th className="text-left px-3 py-2 text-slate-500 font-medium">Name</th>
-            <th className="text-left px-3 py-2 text-slate-500 font-medium">Type</th>
-            <th className="text-left px-3 py-2 text-slate-500 font-medium">Size</th>
-            <th className="text-left px-3 py-2 text-slate-500 font-medium">Uploaded</th>
-          </tr>
-        </thead>
-        <tbody>
-          {proposal.documents.map((doc) => (
-            <tr key={doc.id} className="border-b border-slate-100 hover:bg-slate-50">
-              <td className="px-3 py-2 font-medium text-[#1e3a5f]">{doc.name}</td>
-              <td className="px-3 py-2 text-slate-500">{doc.type}</td>
-              <td className="px-3 py-2 text-slate-500">{doc.size}</td>
-              <td className="px-3 py-2 text-slate-400">{doc.uploadedAt}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-function GeoTab({ proposal }: { proposal: Proposal }) {
-  return (
-    <div className="max-w-2xl">
-      <Section title="Geo Location">
-        <InfoRow label="GIS Location" value={proposal.gisLocation} />
-        <InfoRow label="District" value={proposal.district} />
-        <InfoRow label="Taluka" value={proposal.taluka} />
-        <InfoRow label="Village" value={proposal.village} />
-      </Section>
-      <div className="mt-4 bg-slate-100 border border-slate-200 rounded h-48 flex items-center justify-center text-slate-400 text-xs">
-        Map view — GIS integration pending
-      </div>
-    </div>
-  );
-}
-
-function AuditTab({ proposal }: { proposal: Proposal }) {
-  return (
-    <div className="max-w-2xl">
-      <h2 className="text-sm font-semibold text-slate-700 mb-4">Audit Trail</h2>
-      {proposal.auditTrail.length === 0 ? (
-        <p className="text-xs text-slate-400 text-center py-8">No audit entries.</p>
-      ) : (
-        <div className="space-y-3">
-          {[...proposal.auditTrail].reverse().map((entry) => (
-            <div key={entry.id} className="border border-slate-200 rounded p-3 bg-white">
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-medium text-slate-700">{entry.action}</span>
-                <span className="text-xs text-slate-400">{new Date(entry.timestamp).toLocaleString()}</span>
-              </div>
-              <p className="text-xs text-slate-500">By: {entry.actor}</p>
-              {entry.remarks && <p className="text-xs text-slate-400 mt-1 italic">"{entry.remarks}"</p>}
-            </div>
-          ))}
         </div>
       )}
     </div>
