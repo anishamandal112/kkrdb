@@ -4,6 +4,7 @@ import { WORKFLOW_STAGES } from './types';
 import { initialMockProposals } from './mockData';
 import { ProposalCreateModule } from './ProposalPage';
 import { ProposalScrutinyPage } from './ProposalScrutinyPage';
+import { CompositeWorkPage } from '../composite-work/CompositeWorkPage';
 
 interface Props {
   activeSubmoduleKey: string | null;
@@ -212,6 +213,10 @@ export function ActionPlanPage({ activeSubmoduleKey, onBreadcrumbChange }: Props
         onBreadcrumbChange={onBreadcrumbChange}
       />
     );
+  }
+
+  if (activeSubmoduleKey === 'composite-works') {
+    return <CompositeWorkPage onBreadcrumbChange={onBreadcrumbChange} />;
   }
 
   return (
