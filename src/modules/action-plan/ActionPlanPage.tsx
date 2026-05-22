@@ -5,6 +5,7 @@ import { initialMockProposals } from './mockData';
 import { ProposalCreateModule } from './ProposalPage';
 import { ProposalScrutinyPage } from './ProposalScrutinyPage';
 import { CompositeWorkPage } from '../composite-work/CompositeWorkPage';
+import { ApprovedActionPlanPage } from '../approved-action-plan/ApprovedActionPlanPage';
 
 interface Props {
   activeSubmoduleKey: string | null;
@@ -217,6 +218,10 @@ export function ActionPlanPage({ activeSubmoduleKey, onBreadcrumbChange }: Props
 
   if (activeSubmoduleKey === 'composite-works') {
     return <CompositeWorkPage onBreadcrumbChange={onBreadcrumbChange} />;
+  }
+
+  if (activeSubmoduleKey === 'approved-action-plans') {
+    return <ApprovedActionPlanPage onBreadcrumbChange={onBreadcrumbChange} />;
   }
 
   return (
