@@ -135,9 +135,10 @@ Mirrors `ActionPlanPage` pattern. Manages:
 
 Navigation flow:
 - List → Create (onCreate)
+- List → Edit/Create form (onEdit, onLinkProposals — same create page with existing data + optional `initialSection` prop)
 - List → Detail (onView)
 - Detail → List (onBack)
-- Create → List (onBack / after save)
+- Create/Edit → List (onBack / after save)
 
 ---
 
@@ -179,7 +180,7 @@ Status badge colors:
 Actions per row (text buttons, blue/slate style matching existing codebase):
 - **View** — always shown
 - **Edit** — Draft only
-- **Link Proposals** — Draft only (navigates to create page in edit mode, scrolled to Section 2)
+- **Link Proposals** — Draft only (navigates to the create/edit form for that record with `initialSection={2}` so the form opens directly at Section 2 — Link Proposals)
 - **Send for Approval** — Draft only (inline action, confirms then submits)
 - **Download Summary** — always shown (triggers CSV export for that row)
 

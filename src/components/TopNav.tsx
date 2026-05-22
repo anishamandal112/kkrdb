@@ -24,7 +24,7 @@ export function TopNav({ activeModuleKey, onModuleChange, onMenuToggle, isMobile
         </button>
       )}
       <div className="text-white font-bold text-base tracking-wide mr-6 shrink-0">KKRDB WMS</div>
-      <nav className="flex items-center gap-0.5 overflow-x-auto flex-1">
+      <nav className="flex items-center justify-center gap-0.5 overflow-x-auto flex-1">
         {navigationConfig.map((module) => (
           <button
             key={module.key}
