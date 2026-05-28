@@ -4,6 +4,8 @@ import type { Estimate, EstimateStatus, TechnicalSanctionStatus } from './types'
 
 interface Props {
   estimates: Estimate[];
+  onView: (id: string) => void;
+  onCreateClick: () => void;
 }
 
 const FY_OPTIONS = ['All', '2025-26', '2024-25'];
@@ -51,7 +53,7 @@ function fmtDate(s: string): string {
 const SELECT_CLS =
   'text-xs border border-slate-300 rounded px-2 py-1.5 bg-white focus:outline-none focus:ring-1 focus:ring-[#1e3a5f]';
 
-export function EstimateListPage({ estimates }: Props) {
+export function EstimateListPage({ estimates, onView, onCreateClick }: Props) {
   const [fy, setFy]               = useState('2025-26');
   const [district, setDistrict]   = useState('All');
   const [agency, setAgency]       = useState('All');
@@ -216,7 +218,9 @@ export function EstimateListPage({ estimates }: Props) {
               </svg>
               Export CSV
             </button>
-            <button className="flex items-center gap-1.5 text-xs bg-[#1e3a5f] text-white rounded px-3 py-1.5 hover:bg-[#16304f] transition-colors font-medium">
+            <button
+              onClick={onCreateClick}
+              className="flex items-center gap-1.5 text-xs bg-[#1e3a5f] text-white rounded px-3 py-1.5 hover:bg-[#16304f] transition-colors font-medium">
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
               </svg>
@@ -359,7 +363,11 @@ export function EstimateListPage({ estimates }: Props) {
                         </td>
 
                         <td className="px-3 py-2.5 font-mono font-medium text-[#1e3a5f] whitespace-nowrap">
-                          {e.id}
+                          <button
+                            onClick={() => onView(e.id)}
+                            className="hover:underline focus:outline-none">
+                            {e.id}
+                          </button>
                         </td>
 
                         <td className="px-3 py-2.5 font-mono text-slate-500 whitespace-nowrap">
@@ -431,7 +439,7 @@ export function EstimateListPage({ estimates }: Props) {
 
                               {/* View Estimate — always enabled */}
                               <button
-                                onClick={() => setOpenId(null)}
+                                onClick={() => { setOpenId(null); onView(e.id); }}
                                 className="w-full text-left px-3 py-2 text-xs text-slate-700 hover:bg-slate-50 flex items-center gap-2">
                                 <svg className="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
