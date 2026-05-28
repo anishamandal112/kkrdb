@@ -1,5 +1,6 @@
 // src/modules/execution/ExecutionPage.tsx
 import { EstimatePage } from '../estimate/EstimatePage';
+import { TenderPage } from '../tender/TenderPage';
 
 interface Props {
   activeSubmoduleKey: string | null;
@@ -9,6 +10,10 @@ interface Props {
 export function ExecutionPage({ activeSubmoduleKey, onBreadcrumbChange }: Props) {
   if (activeSubmoduleKey === 'estimates') {
     return <EstimatePage onBreadcrumbChange={onBreadcrumbChange} />;
+  }
+
+  if (activeSubmoduleKey === 'tenders') {
+    return <TenderPage onBreadcrumbChange={onBreadcrumbChange} />;
   }
 
   // All other Execution submodules are under development
