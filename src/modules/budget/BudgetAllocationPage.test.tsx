@@ -4,7 +4,7 @@ import { BudgetAllocationPage } from './BudgetAllocationPage';
 
 describe('BudgetAllocationPage', () => {
   it('renders list view by default', () => {
-    render(<BudgetAllocationPage />);
+    render(<BudgetAllocationPage onBreadcrumbChange={() => {}} />);
     expect(screen.getByText('Budget Allocation')).toBeInTheDocument();
   });
 });

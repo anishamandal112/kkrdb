@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import type { BudgetAllocation, AllocationStatus } from './types';
-import { APPROVAL_STAGES } from './types';
 
 interface Props {
   allocation: BudgetAllocation;

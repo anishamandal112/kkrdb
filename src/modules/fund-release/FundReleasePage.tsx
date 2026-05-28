@@ -65,7 +65,7 @@ export function FundReleasePage({ onBreadcrumbChange }: Props) {
         approvalChain: makeChain(-1, 'Pending'),
         auditTrail: [{ action: 'Draft Saved', by: 'Current User', date: now, remarks: '' }],
         lastUpdated: now,
-      }]);
+      } as FundRelease]);
     }
     setView('list');
   }
