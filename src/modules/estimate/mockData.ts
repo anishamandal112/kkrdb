@@ -1,5 +1,5 @@
 // src/modules/estimate/mockData.ts
-import type { Estimate, EstimateStatus, TechnicalSanctionStatus, WorkCategory, WorkflowEntry, EstimateDocument } from './types';
+import type { Estimate, EstimateStatus, TechnicalSanctionStatus, WorkCategory, WorkflowEntry, EstimateDocument, EstimateCreateForm, CreateBOQGroup, CreateRateAnalysis } from './types';
 
 function fmtDate(d: Date): string {
   return d.toISOString().split('T')[0];
@@ -433,3 +433,81 @@ export const initialEstimates: Estimate[] = RAW.map((r) => ({
   documents: makeDocuments(r.id),
   workflowHistory: makeWorkflow(r.preparedBy, r.preparedDate, r.technicalSanctionStatus),
 }));
+
+/* ── Create form default ───────────────────────────────────── */
+
+const DEFAULT_BOQ_GROUPS: CreateBOQGroup[] = [
+  {
+    id: 'group-a',
+    label: 'Part A — Civil & Structural Works',
+    collapsed: false,
+    items: [
+      { id: 'a1', itemNo: 'A-1', description: 'Earthwork excavation in foundation and plinth', specification: 'IS 3764', qty: 150, unit: 'Cum', unitRate: 350 },
+      { id: 'a2', itemNo: 'A-2', description: 'PCC M15 in foundation including curing', specification: 'IS 456:2000', qty: 45, unit: 'Cum', unitRate: 4200 },
+      { id: 'a3', itemNo: 'A-3', description: 'DLC (Dry Lean Concrete) M10 sub-base, 100mm thick', specification: 'IRC:15-2011', qty: 1200, unit: 'Sqm', unitRate: 320 },
+      { id: 'a4', itemNo: 'A-4', description: 'CC pavement M30 grade, 200mm thick, including curing', specification: 'IRC:58-2015', qty: 1125, unit: 'Sqm', unitRate: 1350 },
+      { id: 'a5', itemNo: 'A-5', description: 'Brick masonry in CM 1:6 for edge beam', specification: 'IS 1905', qty: 45, unit: 'Cum', unitRate: 5800 },
+    ],
+  },
+  {
+    id: 'group-b',
+    label: 'Part B — Electrical & Mechanical Works',
+    collapsed: false,
+    items: [
+      { id: 'b1', itemNo: 'B-1', description: 'Street lighting pole GI 6m with LED 40W fixture', specification: 'IS 2713', qty: 14, unit: 'Nos', unitRate: 18500 },
+      { id: 'b2', itemNo: 'B-2', description: 'LT distribution panel board with MCCB', specification: 'IS 8623', qty: 1, unit: 'Nos', unitRate: 45000 },
+    ],
+  },
+  {
+    id: 'group-c',
+    label: 'Part C — Plumbing & External Works',
+    collapsed: false,
+    items: [
+      { id: 'c1', itemNo: 'C-1', description: 'RCC storm water drain 600mm x 450mm including cover slabs', specification: 'IS 3597', qty: 480, unit: 'Rmt', unitRate: 2800 },
+      { id: 'c2', itemNo: 'C-2', description: 'Precast RCC kerb stone 300x200x600mm fixing', specification: 'IRC:SP:88-2019', qty: 620, unit: 'Rmt', unitRate: 850 },
+      { id: 'c3', itemNo: 'C-3', description: 'Interlocking concrete paving blocks 80mm thick for footpath', specification: 'IS 15658', qty: 360, unit: 'Sqm', unitRate: 1800 },
+    ],
+  },
+  {
+    id: 'group-d',
+    label: 'Part D — Miscellaneous & Contingency',
+    collapsed: false,
+    items: [
+      { id: 'd1', itemNo: 'D-1', description: 'Site clearance, levelling and initial preparation', specification: 'Lump Sum', qty: 1, unit: 'LS', unitRate: 85000 },
+      { id: 'd2', itemNo: 'D-2', description: 'Temporary site facilities, watchman hut and signboards', specification: 'Lump Sum', qty: 1, unit: 'LS', unitRate: 45000 },
+    ],
+  },
+];
+
+const DEFAULT_RATE_ANALYSIS: CreateRateAnalysis = {
+  ssrRate: 1350,
+  nonSsrRate: 1480,
+  marketRate: 1420,
+  labourCostPct: 30,
+  materialCostPct: 55,
+  machineryCostPct: 8,
+  transportCostPct: 4,
+  contingencyPct: 3,
+};
+
+export const defaultEstimateCreateForm: EstimateCreateForm = {
+  estimateId: 'EST/2025-26/KKR/019',
+  financialYear: '2025-26',
+  actionPlanId: 'AAP/2025-26/KKR/042',
+  workName: 'Construction of CC Road from NH-44 Junction to Govt. Hospital, Karimnagar',
+  district: 'Karimnagar',
+  implementingAgency: 'KKRDA',
+  estimateDate: '2026-05-28',
+  preparedBy: 'Shri A. Kumar, EE',
+  workType: 'New Construction',
+  technicalSpecification: 'CC pavement M30 grade concrete, 200mm thick, DLC 100mm, subgrade compacted to 98% MDD. Road width 7.5m carriageway + 1.5m footpath each side. Design life 15 years as per IRC:58-2015.',
+  quantity: 1500,
+  unit: 'Sqm',
+  scopeOfWork: 'Construction of CC road from NH-44 Junction to Govt. Hospital including preparation of subgrade, DLC base, CC pavement, storm water drains, kerb stones, footpath paving and street lighting.',
+  executionPeriod: '12 Months',
+  gisLocation: '18.4386° N, 79.1288° E — Karimnagar Urban, NH-44 Junction to Govt. Hospital road stretch (1.2 Km)',
+  boqGroups: DEFAULT_BOQ_GROUPS,
+  rateAnalysis: DEFAULT_RATE_ANALYSIS,
+  remarks: '',
+  documents: [],
+};
